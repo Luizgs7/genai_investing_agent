@@ -3,7 +3,7 @@
 from typing import Iterable
 
 from langchain_ollama import ChatOllama
-
+from tools.mcp_client import 
 from agent.middlewares import (
     cpf_pii_middleware,
     educational_disclaimer_middleware,

@@ -4,3 +4,4 @@ langgraph
 langchain
 langgraph-checkpoint-sqlite
 langchain-mcp-adapters
+requests
