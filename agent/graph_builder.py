@@ -3,7 +3,7 @@
 from typing import Iterable
 
 from langchain_ollama import ChatOllama
-from tools.mcp_client import 
+from tools.mcp_client import carregar_ferramentas
 from agent.middlewares import (
     cpf_pii_middleware,
     educational_disclaimer_middleware,
@@ -40,6 +40,12 @@ def build_graph(
             educational_disclaimer_middleware,
         ],
     )
+
+
+async def abuild_graph(checkpointer: object | None = None):
+    """Carrega as ferramentas (proprias + MCP yahoo-finance) e constroi o grafo."""
+    tools = await carregar_ferramentas()
+    return build_graph(tools, checkpointer=checkpointer)
 
 
 llm = create_model()

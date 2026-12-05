@@ -4,7 +4,7 @@ import asyncio
 
 from langgraph.checkpoint.sqlite.aio import AsyncSqliteSaver
 
-from agent.graph_builder import build_graph
+from agent.graph_builder import abuild_graph
 
 
 async def main() -> None:
@@ -14,16 +14,8 @@ async def main() -> None:
 
     config = {"configurable": {"thread_id": nome_usuario}}
 
-    try:
-        from langchain_mcp_adapters.client import MultiServerMCPClient
-    except ImportError:
-        mcp_tools = []
-    else:
-        mcp_client = MultiServerMCPClient(connections={})
-        mcp_tools = await mcp_client.get_tools()
-
     async with AsyncSqliteSaver.from_conn_string("checkpoints.db") as checkpointer:
-        agent = build_graph(mcp_tools, checkpointer=checkpointer)
+        agent = await abuild_graph(checkpointer=checkpointer)
 
         print("Chat iniciado. Digite 'sair' para encerrar.")
         while True:
