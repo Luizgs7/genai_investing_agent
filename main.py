@@ -14,7 +14,7 @@ async def main() -> None:
 
     config = {"configurable": {"thread_id": nome_usuario}}
 
-    async with AsyncSqliteSaver.from_conn_string("checkpoints.db") as checkpointer:
+    async with AsyncSqliteSaver.from_conn_string("data/checkpoints.db") as checkpointer:
         agent = await abuild_graph(checkpointer=checkpointer)
 
         print("Chat iniciado. Digite 'sair' para encerrar.")
